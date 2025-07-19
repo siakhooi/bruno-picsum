@@ -1,0 +1,22 @@
+meta {
+  name: get list picture
+  type: http
+  seq: 13
+}
+
+get {
+  url: {{server-uri}}/v2/list
+  body: none
+  auth: inherit
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("should be able to login", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+}

@@ -1,0 +1,22 @@
+meta {
+  name: get picture by width and height
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{server-uri}}/500/300
+  body: none
+  auth: inherit
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("should be able to login", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+}

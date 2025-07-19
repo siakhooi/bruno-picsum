@@ -1,0 +1,26 @@
+meta {
+  name: get picture by width and height blur 2
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{server-uri}}/200/300/?blur=2
+  body: none
+  auth: inherit
+}
+
+params:query {
+  blur: 2
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("should be able to login", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+}

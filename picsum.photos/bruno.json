@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "picsum.photos",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

@@ -1,0 +1,27 @@
+meta {
+  name: get picture by width and height blur and grayscale
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{server-uri}}/id/870/200/300?grayscale&blur=2
+  body: none
+  auth: inherit
+}
+
+params:query {
+  grayscale:
+  blur: 2
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("should be able to login", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+}

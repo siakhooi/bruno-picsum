@@ -1,0 +1,22 @@
+meta {
+  name: get seed picture details
+  type: http
+  seq: 16
+}
+
+get {
+  url: {{server-uri}}/seed/picsum/info
+  body: none
+  auth: inherit
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("should be able to login", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+}

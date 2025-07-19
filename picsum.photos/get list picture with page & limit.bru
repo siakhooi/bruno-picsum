@@ -1,0 +1,27 @@
+meta {
+  name: get list picture with page & limit
+  type: http
+  seq: 14
+}
+
+get {
+  url: {{server-uri}}/v2/list?page=2&limit=100
+  body: none
+  auth: inherit
+}
+
+params:query {
+  page: 2
+  limit: 100
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("should be able to login", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+}

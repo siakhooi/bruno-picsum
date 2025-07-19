@@ -1,0 +1,22 @@
+meta {
+  name: get random picture by width and height
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{server-uri}}/seed/picsum/200/300
+  body: none
+  auth: inherit
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("should be able to login", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+}
